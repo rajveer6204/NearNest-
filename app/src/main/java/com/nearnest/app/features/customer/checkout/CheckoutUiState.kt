@@ -30,8 +30,10 @@ data class CheckoutUiState(
     val mockDeliveryFee: Int = 30,
     val mockDiscount: Int = 0,
     val estimatedDeliveryTime: String = "25 - 35 mins",
+    val isLoading: Boolean = false,
     val isAddressDialogVisible: Boolean = false,
     val isOrderConfirmedDialogVisible: Boolean = false,
+    val lastCreatedOrderIds: List<String> = emptyList(),
     val snackbarMessage: String? = null
 ) {
     val totalItemsCount: Int

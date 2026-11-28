@@ -8,7 +8,10 @@ data class NearbyShopModel(
     val rating: Double,
     val isOpen: Boolean,
     val description: String,
-    val address: String
+    val address: String,
+    val latitude: Double = 28.6139,
+    val longitude: Double = 77.2090,
+    val approvalStatus: String = "APPROVED"
 ) {
     val distanceFormatted: String
         get() = "$distanceKm km"

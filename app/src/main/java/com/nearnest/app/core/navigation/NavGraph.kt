@@ -7,6 +7,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.google.firebase.auth.FirebaseAuth
 import com.nearnest.app.features.admin.AdminDashboardScreen
 import com.nearnest.app.features.admin.AdminLoginScreen
 import com.nearnest.app.features.authentication.CustomerRegistrationScreen
@@ -144,6 +145,7 @@ fun NearNestNavGraph(
                     navController.navigate(Screen.Cart.route)
                 },
                 onLogoutClick = {
+                    FirebaseAuth.getInstance().signOut()
                     navController.navigate(Screen.RoleSelection.route) {
                         popUpTo(Screen.CustomerHome.route) { inclusive = true }
                     }
@@ -223,6 +225,7 @@ fun NearNestNavGraph(
                     navController.navigate(Screen.CustomerOrders.route)
                 },
                 onLogoutClick = {
+                    FirebaseAuth.getInstance().signOut()
                     navController.navigate(Screen.RoleSelection.route) {
                         popUpTo(Screen.CustomerHome.route) { inclusive = true }
                     }
@@ -255,6 +258,7 @@ fun NearNestNavGraph(
                     navController.navigate(Screen.ApprovalStatus.route)
                 },
                 onLogoutClick = {
+                    FirebaseAuth.getInstance().signOut()
                     navController.navigate(Screen.RoleSelection.route) {
                         popUpTo(Screen.SellerDashboard.route) { inclusive = true }
                     }

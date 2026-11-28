@@ -27,7 +27,10 @@ object NearbyShopsMockData {
             rating = 4.5,
             isOpen = true,
             description = "Fresh daily essentials, packaged food & staples.",
-            address = "Shop 4, Main Market, Sector 12"
+            address = "Shop 4, Main Market, Sector 12",
+            latitude = 28.6200,
+            longitude = 77.2100,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s2",
@@ -37,7 +40,10 @@ object NearbyShopsMockData {
             rating = 4.3,
             isOpen = true,
             description = "Farm fresh organic fruits, leafy greens & veggies.",
-            address = "12 Park Road, Green Park"
+            address = "12 Park Road, Green Park",
+            latitude = 28.6300,
+            longitude = 77.2200,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s3",
@@ -47,7 +53,10 @@ object NearbyShopsMockData {
             rating = 4.2,
             isOpen = true,
             description = "Cleaning supplies, home care & general store.",
-            address = "8/A Central Avenue"
+            address = "8/A Central Avenue",
+            latitude = 28.6100,
+            longitude = 77.2050,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s4",
@@ -57,7 +66,10 @@ object NearbyShopsMockData {
             rating = 4.6,
             isOpen = true,
             description = "Freshly baked artisan bread, cakes, butter & milk.",
-            address = "Shop 1, Baker Street"
+            address = "Shop 1, Baker Street",
+            latitude = 28.6350,
+            longitude = 77.2300,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s5",
@@ -67,7 +79,10 @@ object NearbyShopsMockData {
             rating = 4.4,
             isOpen = true,
             description = "Notebooks, pens, art supplies & office essentials.",
-            address = "45 College Road"
+            address = "45 College Road",
+            latitude = 28.6250,
+            longitude = 77.2180,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s6",
@@ -77,7 +92,10 @@ object NearbyShopsMockData {
             rating = 4.1,
             isOpen = true,
             description = "Tools, electrical fittings & home repair hardware.",
-            address = "101 Industrial Estate"
+            address = "101 Industrial Estate",
+            latitude = 28.6280,
+            longitude = 77.2250,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s7",
@@ -87,7 +105,10 @@ object NearbyShopsMockData {
             rating = 4.2,
             isOpen = true,
             description = "Local snacks, hot tea, coffee & fresh meals.",
-            address = "Shop 15, Food Plaza"
+            address = "Shop 15, Food Plaza",
+            latitude = 28.6180,
+            longitude = 77.2150,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s8",
@@ -97,7 +118,10 @@ object NearbyShopsMockData {
             rating = 4.3,
             isOpen = true,
             description = "Mobile accessories, chargers, cables & small gadgets.",
-            address = "77 Tech Mall, 2nd Floor"
+            address = "77 Tech Mall, 2nd Floor",
+            latitude = 28.6420,
+            longitude = 77.2380,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s9",
@@ -107,7 +131,10 @@ object NearbyShopsMockData {
             rating = 4.1,
             isOpen = true,
             description = "Casual apparel, cotton wear & fashion items.",
-            address = "Shop 22, Fashion Street"
+            address = "Shop 22, Fashion Street",
+            latitude = 28.6380,
+            longitude = 77.2350,
+            approvalStatus = "APPROVED"
         ),
         NearbyShopModel(
             id = "s10",
@@ -117,7 +144,23 @@ object NearbyShopsMockData {
             rating = 4.5,
             isOpen = true,
             description = "Skincare products, cosmetics & personal grooming.",
-            address = "14 Beauty Complex"
+            address = "14 Beauty Complex",
+            latitude = 28.6320,
+            longitude = 77.2280,
+            approvalStatus = "APPROVED"
+        ),
+        NearbyShopModel(
+            id = "s11",
+            name = "Distant Supermarket",
+            category = "Grocery",
+            distanceKm = 28.5,
+            rating = 4.8,
+            isOpen = true,
+            description = "Hypermarket store located outside 5 KM radius.",
+            address = "Highway 44, Outskirts",
+            latitude = 28.8500,
+            longitude = 77.4000,
+            approvalStatus = "APPROVED"
         )
     )
 }

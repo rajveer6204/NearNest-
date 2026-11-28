@@ -7,5 +7,7 @@ data class AuthUiState(
     val emailError: String? = null,
     val passwordError: String? = null,
     val infoMessage: String? = null,
-    val isLoading: Boolean = false
+    val isLoading: Boolean = false,
+    val isLoginSuccess: Boolean = false,
+    val isResetEmailSent: Boolean = false
 )

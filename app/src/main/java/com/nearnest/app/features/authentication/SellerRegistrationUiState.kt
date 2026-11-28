@@ -39,5 +39,7 @@ data class SellerRegistrationUiState(
     val pinCode: String = "",
     val pinCodeError: String? = null,
 
-    val snackbarMessage: String? = null
+    val snackbarMessage: String? = null,
+    val isLoading: Boolean = false,
+    val isSuccess: Boolean = false
 )

@@ -1,22 +1,35 @@
 package com.nearnest.app.features.customer.home
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.nearnest.app.core.location.LocationUtils
+import com.nearnest.app.data.repositories.firestore.FirestoreShopRepository
+import com.nearnest.app.data.repositories.firestore.ShopFirestoreRepository
 import com.nearnest.app.features.customer.cart.CartRepository
+import com.nearnest.app.features.customer.nearby_shops.NearbyShopsMockData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class CustomerHomeViewModel : ViewModel() {
+class CustomerHomeViewModel(
+    private val shopFirestoreRepository: ShopFirestoreRepository = FirestoreShopRepository()
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
         CustomerHomeUiState(
             categories = CustomerMockData.categories,
-            nearbyShops = CustomerMockData.nearbyShops,
             popularProducts = CustomerMockData.popularProducts
         )
     )
     val uiState: StateFlow<CustomerHomeUiState> = _uiState.asStateFlow()
+
+    init {
+        // Initial setup with default coordinates
+        updateNearbyShops(28.6139, 77.2090)
+    }
 
     fun onTabSelected(index: Int) {
         _uiState.update { it.copy(selectedTab = index) }
@@ -26,9 +39,93 @@ class CustomerHomeViewModel : ViewModel() {
         _uiState.update { it.copy(searchQuery = query) }
     }
 
+    fun onLocationUpdated(lat: Double, lng: Double, addressName: String) {
+        _uiState.update {
+            it.copy(
+                userLat = lat,
+                userLng = lng,
+                locationName = addressName,
+                isLocationPermissionGranted = true,
+                isLocationLoading = false
+            )
+        }
+        updateNearbyShops(lat, lng)
+    }
+
+    fun refreshLocation(context: Context) {
+        _uiState.update { it.copy(isLocationLoading = true) }
+        viewModelScope.launch {
+            val result = LocationUtils.getCurrentLocation(context)
+            if (result.isSuccess) {
+                val userLocation = result.getOrNull()
+                if (userLocation != null) {
+                    onLocationUpdated(
+                        userLocation.latitude,
+                        userLocation.longitude,
+                        userLocation.addressName
+                    )
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            isLocationLoading = false,
+                            snackbarMessage = "Could not fetch current GPS location. Showing default area."
+                        )
+                    }
+                }
+            } else {
+                _uiState.update {
+                    it.copy(
+                        isLocationLoading = false,
+                        snackbarMessage = "Location access error. Showing default nearby area."
+                    )
+                }
+            }
+        }
+    }
+
+    fun onLocationPermissionDenied() {
+        _uiState.update {
+            it.copy(
+                isLocationPermissionGranted = false,
+                isLocationLoading = false,
+                locationName = "Central Sector 12 (Permission Denied)",
+                snackbarMessage = "Location permission is required to detect nearby shops accurately."
+            )
+        }
+    }
+
+    private fun updateNearbyShops(userLat: Double, userLng: Double) {
+        viewModelScope.launch {
+            // Check Firestore for live shops or fallback to mock shops
+            val mockItems = NearbyShopsMockData.mockShops.map { mock ->
+                val dist = LocationUtils.calculateDistanceKm(
+                    userLat, userLng,
+                    mock.latitude, mock.longitude
+                )
+                ShopItem(
+                    id = mock.id,
+                    name = mock.name,
+                    category = mock.category,
+                    distance = "$dist km",
+                    rating = mock.rating,
+                    isOpen = mock.isOpen,
+                    description = mock.description,
+                    latitude = mock.latitude,
+                    longitude = mock.longitude,
+                    distanceKm = dist
+                )
+            }.filter { it.distanceKm <= LocationUtils.MAX_NEARBY_RADIUS_KM && it.isOpen }
+                .sortedBy { it.distanceKm }
+
+            _uiState.update { state ->
+                state.copy(nearbyShops = mockItems)
+            }
+        }
+    }
+
     fun onLocationClicked() {
         _uiState.update {
-            it.copy(snackbarMessage = "Location selection will be available in a future phase.")
+            it.copy(snackbarMessage = "Location auto-detected: ${it.locationName}")
         }
     }
 

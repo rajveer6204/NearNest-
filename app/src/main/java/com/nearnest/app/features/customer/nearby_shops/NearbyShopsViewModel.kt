@@ -1,23 +1,65 @@
 package com.nearnest.app.features.customer.nearby_shops
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.nearnest.app.core.location.LocationUtils
+import com.nearnest.app.data.repositories.firestore.FirestoreShopRepository
+import com.nearnest.app.data.repositories.firestore.ShopFirestoreRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class NearbyShopsViewModel : ViewModel() {
+class NearbyShopsViewModel(
+    private val shopFirestoreRepository: ShopFirestoreRepository = FirestoreShopRepository()
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
         NearbyShopsUiState(
-            allShops = NearbyShopsMockData.mockShops,
             categories = NearbyShopsMockData.categories
         )
     )
     val uiState: StateFlow<NearbyShopsUiState> = _uiState.asStateFlow()
 
     init {
-        applyFiltersAndSort()
+        updateNearbyShops(28.6139, 77.2090)
+    }
+
+    fun onLocationUpdated(lat: Double, lng: Double, addressName: String) {
+        _uiState.update {
+            it.copy(
+                userLat = lat,
+                userLng = lng,
+                locationName = addressName,
+                isLocationPermissionGranted = true,
+                isLocationLoading = false
+            )
+        }
+        updateNearbyShops(lat, lng)
+    }
+
+    fun refreshLocation(context: Context) {
+        _uiState.update { it.copy(isLocationLoading = true) }
+        viewModelScope.launch {
+            val result = LocationUtils.getCurrentLocation(context)
+            if (result.isSuccess) {
+                val loc = result.getOrNull()
+                if (loc != null) {
+                    onLocationUpdated(loc.latitude, loc.longitude, loc.addressName)
+                } else {
+                    _uiState.update { it.copy(isLocationLoading = false) }
+                }
+            } else {
+                _uiState.update {
+                    it.copy(
+                        isLocationLoading = false,
+                        snackbarMessage = "Location access error. Showing default area."
+                    )
+                }
+            }
+        }
     }
 
     fun onSearchQueryChanged(query: String) {
@@ -42,12 +84,29 @@ class NearbyShopsViewModel : ViewModel() {
 
     fun onShopClicked(shop: NearbyShopModel) {
         _uiState.update {
-            it.copy(snackbarMessage = "Shop details for '${shop.name}' will be implemented in a future phase.")
+            it.copy(snackbarMessage = "Navigating to '${shop.name}'")
         }
     }
 
     fun clearSnackbarMessage() {
         _uiState.update { it.copy(snackbarMessage = null) }
+    }
+
+    private fun updateNearbyShops(userLat: Double, userLng: Double) {
+        viewModelScope.launch {
+            val updatedMockShops = NearbyShopsMockData.mockShops.map { shop ->
+                val dist = LocationUtils.calculateDistanceKm(
+                    userLat, userLng,
+                    shop.latitude, shop.longitude
+                )
+                shop.copy(distanceKm = dist)
+            }.filter { it.distanceKm <= LocationUtils.MAX_NEARBY_RADIUS_KM && it.isOpen && it.approvalStatus == "APPROVED" }
+
+            _uiState.update { state ->
+                state.copy(allShops = updatedMockShops)
+            }
+            applyFiltersAndSort()
+        }
     }
 
     private fun applyFiltersAndSort() {

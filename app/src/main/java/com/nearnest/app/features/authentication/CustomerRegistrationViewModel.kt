@@ -1,12 +1,19 @@
 package com.nearnest.app.features.authentication
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.nearnest.app.data.repositories.AuthRepository
+import com.nearnest.app.data.repositories.FirebaseAuthRepository
+import com.nearnest.app.data.repositories.mapFirebaseError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class CustomerRegistrationViewModel : ViewModel() {
+class CustomerRegistrationViewModel(
+    private val authRepository: AuthRepository = FirebaseAuthRepository()
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CustomerRegistrationUiState())
     val uiState: StateFlow<CustomerRegistrationUiState> = _uiState.asStateFlow()
@@ -78,6 +85,8 @@ class CustomerRegistrationViewModel : ViewModel() {
     }
 
     fun validateAndSubmit(onSuccess: () -> Unit) {
+        if (_uiState.value.isLoading) return
+
         val state = _uiState.value
 
         var hasError = false
@@ -159,13 +168,46 @@ class CustomerRegistrationViewModel : ViewModel() {
                     snackbarMessage = "Please fix the errors above."
                 )
             }
-        } else {
-            _uiState.update {
-                it.copy(
-                    snackbarMessage = "Registration UI completed. Backend registration will be implemented later."
-                )
+            return
+        }
+
+        _uiState.update {
+            it.copy(
+                isLoading = true,
+                fullNameError = null,
+                mobileNumberError = null,
+                emailError = null,
+                passwordError = null,
+                confirmPasswordError = null,
+                houseNoError = null,
+                streetError = null,
+                cityError = null,
+                stateError = null,
+                pinCodeError = null,
+                snackbarMessage = null
+            )
+        }
+
+        viewModelScope.launch {
+            val result = authRepository.register(state.email, state.password)
+            if (result.isSuccess) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        isSuccess = true,
+                        snackbarMessage = "Registration successful! Welcome to NearNest."
+                    )
+                }
+                onSuccess()
+            } else {
+                val errorMsg = mapFirebaseError(result.exceptionOrNull())
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        snackbarMessage = errorMsg
+                    )
+                }
             }
-            onSuccess()
         }
     }
 }
