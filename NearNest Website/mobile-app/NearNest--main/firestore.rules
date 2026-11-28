@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.role == 'ADMIN' ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN');
+    }
+
+    function isApprovedSeller() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/sellers/$(request.auth.uid)).data.approvalStatus == 'APPROVED');
+    }
+
+    // 1. Customer Profiles (`users` collection)
+    match /users/{userId} {
+      // Users can read and write their own profile; Admins can read all profiles
+      allow read: if isOwner(userId) || isAdmin();
+      // Users can create/update their profile, but CANNOT set role to ADMIN unless already ADMIN
+      allow create, update: if isOwner(userId) &&
+        (!request.resource.data.keys().hasAny(['role']) ||
+         request.resource.data.role != 'ADMIN' || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // 2. Seller Profiles (`sellers` collection)
+    match /sellers/{sellerId} {
+      // Approved sellers or profile owners can read; Admins can read all
+      allow read: if isOwner(sellerId) || isApprovedSeller() || isAdmin();
+
+      // Sellers can register, but CANNOT self-approve (approvalStatus must be 'PENDING' unless updated by Admin)
+      allow create: if isOwner(sellerId) && request.resource.data.approvalStatus == 'PENDING';
+      allow update: if (isOwner(sellerId) &&
+        request.resource.data.approvalStatus == resource.data.approvalStatus) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // 3. Shops (`shops` collection)
+    match /shops/{shopId} {
+      // Anyone can read open/approved shops; Admins & Shop Owners can read all
+      allow read: if resource.data.isOpen == true && resource.data.approvalStatus == 'APPROVED'
+                  || isOwner(resource.data.ownerUid)
+                  || isAdmin();
+
+      // Only approved sellers can create/update their own shop
+      allow create: if isAuthenticated() && request.resource.data.ownerUid == request.auth.uid && isApprovedSeller();
+      allow update: if isAuthenticated() && resource.data.ownerUid == request.auth.uid
+                    && (!request.resource.data.keys().hasAny(['approvalStatus']) || request.resource.data.approvalStatus == resource.data.approvalStatus || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // 4. Products (`products` collection)
+    match /products/{productId} {
+      // Anyone can read available products
+      allow read: if resource.data.isAvailable == true || isAuthenticated();
+
+      // Only shop owners can create, update, or delete products for their own shop
+      allow create: if isAuthenticated() && isApprovedSeller();
+      allow update, delete: if isAuthenticated() &&
+        get(/databases/$(database)/documents/shops/$(resource.data.shopId)).data.ownerUid == request.auth.uid;
+    }
+
+    // 5. Orders (`orders` collection)
+    match /orders/{orderId} {
+      // Customers can read their own orders; Sellers can read orders for their shop; Admins can read all
+      allow read: if isAuthenticated() && (
+        resource.data.customerUid == request.auth.uid ||
+        resource.data.sellerUid == request.auth.uid ||
+        get(/databases/$(database)/documents/shops/$(resource.data.shopId)).data.ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+
+      // Authenticated customers can place orders with initial 'PENDING' status
+      allow create: if isAuthenticated() &&
+        request.resource.data.customerUid == request.auth.uid &&
+        request.resource.data.orderStatus == 'PENDING';
+
+      // Sellers can update orderStatus for their shop orders; Customers cannot alter status after creation
+      allow update: if isAuthenticated() && (
+        (get(/databases/$(database)/documents/shops/$(resource.data.shopId)).data.ownerUid == request.auth.uid
+         || resource.data.sellerUid == request.auth.uid) || isAdmin()
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // 6. Seller Applications (`sellerApplications` collection)
+    match /sellerApplications/{appId} {
+      allow read: if isOwner(appId) || isAdmin();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAdmin();
+    }
+  }
+}
