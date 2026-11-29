@@ -1,0 +1,283 @@
+import React, { useState } from 'react';
+import { Link, useNavigate, useLocation as useRouterLocation } from 'react-router-dom';
+import {
+  MapPin,
+  Search,
+  ShoppingCart,
+  Smartphone,
+  ChevronDown,
+  User,
+  Store,
+  Shield,
+  Compass,
+  LogOut,
+  Crosshair,
+  PackageCheck
+} from 'lucide-react';
+import { useLocation } from '../context/LocationContext';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { FirebaseStatusBadge } from './FirebaseStatusBadge';
+
+export const Navbar: React.FC = () => {
+  const { location, detectLocation, setManualLocation } = useLocation();
+  const { totalItems, subtotal, setIsDrawerOpen } = useCart();
+  const { user, switchRole, logout } = useAuth();
+  const routerLocation = useRouterLocation();
+  const navigate = useNavigate();
+
+  const [showLocationMenu, setShowLocationMenu] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+
+  const presetLocations = [
+    { name: 'Sector 12, Main Market', lat: 28.6189, lng: 77.2140 },
+    { name: 'Sector 14, Green Avenue', lat: 28.6250, lng: 77.2190 },
+    { name: 'Sector 10, Fruit Market', lat: 28.6090, lng: 77.2050 },
+    { name: 'Central Sector (Near Metro)', lat: 28.6139, lng: 77.2090 },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-nearnest-border/70 shadow-sm">
+      {/* Top Banner: Realtime Sync & App Notification */}
+      <div className="bg-nearnest-bg border-b border-nearnest-border/50 py-1.5 px-4 text-xs">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <FirebaseStatusBadge />
+            <span className="hidden md:inline text-nearnest-muted">
+              Live bi-directional sync with Android APK (<code className="text-nearnest-primary font-mono font-semibold">com.nearnest.app</code>)
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <Link
+              to="/download-app"
+              className="flex items-center gap-1.5 text-nearnest-primary hover:text-nearnest-primary-hover font-bold"
+            >
+              <Smartphone size={14} />
+              <span>Download Android APK</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navbar */}
+      <div className="max-w-7xl mx-auto px-4 py-3">
+        <div className="flex items-center justify-between gap-4">
+          {/* Logo & Brand */}
+          <Link to="/" className="flex items-center gap-3 shrink-0 group">
+            <img src="/logo.svg" alt="NearNest Logo" className="w-10 h-10 rounded-xl shadow-sm transition group-hover:scale-105" />
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-extrabold tracking-tight text-gray-900 group-hover:text-nearnest-primary transition">
+                  NearNest
+                </span>
+                <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-nearnest-primary/10 text-nearnest-primary px-1.5 py-0.5 rounded-md">
+                  5 KM Radius
+                </span>
+              </div>
+              <p className="text-[11px] text-gray-500 font-medium hidden sm:block">Need It. Get It Nearby.</p>
+            </div>
+          </Link>
+
+          {/* Location Picker */}
+          <div className="relative hidden md:block">
+            <button
+              onClick={() => setShowLocationMenu(!showLocationMenu)}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-gray-200 hover:border-nearnest-primary hover:bg-emerald-50/40 text-xs font-semibold text-gray-700 transition"
+            >
+              <div className="w-6 h-6 rounded-lg bg-emerald-100 flex items-center justify-center text-nearnest-primary">
+                <MapPin size={14} />
+              </div>
+              <div className="text-left">
+                <div className="text-[10px] text-gray-400 font-normal">Delivering within 5 KM to</div>
+                <div className="font-bold text-gray-800 truncate max-w-[170px]">{location.addressName}</div>
+              </div>
+              <ChevronDown size={14} className="text-gray-400" />
+            </button>
+
+            {showLocationMenu && (
+              <div className="absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 z-50 animate-fadeIn">
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-wider px-2 py-1">Select Delivery Area</div>
+                <button
+                  onClick={() => {
+                    detectLocation();
+                    setShowLocationMenu(false);
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-nearnest-primary rounded-xl hover:bg-emerald-50 transition mb-2"
+                >
+                  <Crosshair size={15} />
+                  <span>Use Current GPS Location</span>
+                </button>
+                <div className="space-y-1">
+                  {presetLocations.map((loc) => (
+                    <button
+                      key={loc.name}
+                      onClick={() => {
+                        setManualLocation(loc.name, loc.lat, loc.lng);
+                        setShowLocationMenu(false);
+                      }}
+                      className="w-full text-left px-3 py-2 text-xs text-gray-700 rounded-xl hover:bg-gray-100 transition flex items-center justify-between"
+                    >
+                      <span>{loc.name}</span>
+                      <span className="text-[10px] text-gray-400 font-mono">5.0 KM</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Role Navigation Pills */}
+          <div className="hidden lg:flex items-center bg-gray-100/90 p-1 rounded-xl gap-1 text-xs font-bold">
+            <button
+              onClick={() => {
+                switchRole('CUSTOMER');
+                navigate('/');
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
+                user?.role === 'CUSTOMER' && routerLocation.pathname === '/'
+                  ? 'bg-white text-nearnest-primary shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <Compass size={14} />
+              <span>Customer</span>
+            </button>
+            <button
+              onClick={() => {
+                switchRole('SELLER');
+                navigate('/seller');
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
+                user?.role === 'SELLER' || routerLocation.pathname.startsWith('/seller')
+                  ? 'bg-white text-nearnest-primary shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <Store size={14} />
+              <span>Seller Portal</span>
+            </button>
+            <button
+              onClick={() => {
+                switchRole('ADMIN');
+                navigate('/admin');
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
+                user?.role === 'ADMIN' || routerLocation.pathname.startsWith('/admin')
+                  ? 'bg-white text-nearnest-primary shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <Shield size={14} />
+              <span>Admin</span>
+            </button>
+          </div>
+
+          {/* Right Action Icons: Orders, Cart, User, APK */}
+          <div className="flex items-center gap-2">
+            {/* Orders shortcut */}
+            <Link
+              to="/orders"
+              className="p-2 text-gray-600 hover:text-nearnest-primary hover:bg-emerald-50 rounded-xl transition relative"
+              title="My Orders"
+            >
+              <PackageCheck size={20} />
+            </Link>
+
+            {/* Shopping Cart button */}
+            <button
+              onClick={() => setIsDrawerOpen(true)}
+              className="flex items-center gap-2 px-3 py-2 bg-nearnest-primary text-white rounded-xl hover:bg-nearnest-primary-hover shadow-md hover:shadow-lg transition font-bold text-xs"
+            >
+              <div className="relative">
+                <ShoppingCart size={18} />
+                {totalItems > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-amber-400 text-gray-900 text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center animate-bounce">
+                    {totalItems}
+                  </span>
+                )}
+              </div>
+              <span className="hidden sm:inline">
+                {subtotal > 0 ? `₹${subtotal}` : 'Cart'}
+              </span>
+            </button>
+
+            {/* User Profile Menu */}
+            <div className="relative">
+              <button
+                onClick={() => setShowUserMenu(!showUserMenu)}
+                className="flex items-center gap-2 p-1.5 rounded-xl border border-gray-200 hover:border-nearnest-primary hover:bg-gray-50 transition"
+              >
+                <div className="w-8 h-8 rounded-lg bg-emerald-100 text-nearnest-primary font-bold text-xs flex items-center justify-center">
+                  {user?.name ? user.name[0].toUpperCase() : <User size={16} />}
+                </div>
+                <div className="hidden xl:block text-left pr-1">
+                  <div className="text-xs font-bold text-gray-900 truncate max-w-[90px]">{user?.name || 'Guest'}</div>
+                  <div className="text-[10px] text-gray-400 capitalize">{user?.role?.toLowerCase() || 'Customer'}</div>
+                </div>
+                <ChevronDown size={14} className="text-gray-400 hidden xl:block" />
+              </button>
+
+              {showUserMenu && (
+                <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 z-50 animate-fadeIn">
+                  <div className="px-3 py-2 border-b border-gray-100">
+                    <div className="text-xs font-bold text-gray-900">{user?.name}</div>
+                    <div className="text-[11px] text-gray-400 truncate">{user?.email}</div>
+                    <div className="mt-1 inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-nearnest-primary">
+                      {user?.role} Role Active
+                    </div>
+                  </div>
+
+                  <div className="py-1">
+                    <button
+                      onClick={() => {
+                        switchRole('CUSTOMER');
+                        navigate('/');
+                        setShowUserMenu(false);
+                      }}
+                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nearnest-primary rounded-lg transition"
+                    >
+                      Switch to Customer Mode
+                    </button>
+                    <button
+                      onClick={() => {
+                        switchRole('SELLER');
+                        navigate('/seller');
+                        setShowUserMenu(false);
+                      }}
+                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nearnest-primary rounded-lg transition"
+                    >
+                      Switch to Seller Dashboard
+                    </button>
+                    <button
+                      onClick={() => {
+                        switchRole('ADMIN');
+                        navigate('/admin');
+                        setShowUserMenu(false);
+                      }}
+                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nearnest-primary rounded-lg transition"
+                    >
+                      Switch to Admin Portal
+                    </button>
+                  </div>
+
+                  <div className="border-t border-gray-100 pt-1">
+                    <button
+                      onClick={() => {
+                        logout();
+                        setShowUserMenu(false);
+                      }}
+                      className="w-full text-left px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg transition flex items-center gap-2"
+                    >
+                      <LogOut size={14} />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};

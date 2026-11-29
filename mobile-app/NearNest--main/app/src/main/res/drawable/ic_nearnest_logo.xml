@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Rounded Green Background Badge -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M24,0 L96,0 A24,24 0 0 1 120,24 L120,96 A24,24 0 0 1 96,120 L24,120 A24,24 0 0 1 0,96 L0,24 A24,24 0 0 1 24,0 Z" />
+
+    <!-- White Location Pin Outer -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,20 C44,20 32,32 32,48 C32,66 60,98 60,98 C60,98 88,66 88,48 C88,32 76,20 60,20 Z" />
+
+    <!-- Green House / Store Roof Cutout -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M60,32 L76,46 L70,64 L50,64 L44,46 Z" />
+
+    <!-- White Shopping Arch Door -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,64 L52,52 C52,48 68,48 68,52 L68,64 Z" />
+
+    <!-- Top White Accent Circle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,38m-5,0a5,5 0 1,1 10,0a5,5 0 1,1 -10,0" />
+
+</vector>

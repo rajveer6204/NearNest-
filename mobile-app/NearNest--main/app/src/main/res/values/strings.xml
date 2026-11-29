@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">NearNest</string>
+    <string name="tagline">Need It. Get It Nearby.</string>
+    <string name="default_web_client_id">430927722357-nearnest-e14be.apps.googleusercontent.com</string>
+    <string name="default_notification_channel_id">nearnest_orders_channel</string>
+    <string name="notification_channel_name">NearNest Order &amp; Store Updates</string>
+    <string name="notification_channel_description">Receive real-time notifications regarding your neighborhood orders and store updates.</string>
+</resources>

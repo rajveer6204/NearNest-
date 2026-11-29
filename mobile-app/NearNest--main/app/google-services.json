@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "430927722357",
+    "project_id": "nearnest-e14be",
+    "storage_bucket": "nearnest-e14be.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:430927722357:android:38e6e3f935a82fd2cb853c",
+        "android_client_info": {
+          "package_name": "com.nearnest.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgKGqDrpbpn2LnVSEfYkHJSig7fSm4R10"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
