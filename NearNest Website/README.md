@@ -5,6 +5,12 @@
 
 ---
 
+## 🌐 Live Website
+
+**Visit NearNest Website:** https://nearnest-website.vercel.app/
+
+Explore the NearNest web experience and discover the project.
+
 ## 🔗 How the Website and Mobile APK are Connected
 
 Both the **NearNest Android Application** (`mobile-app/NearNest--main`) and this **NearNest Web Portal** share the **identical Google Firebase backend** (`nearnest-e14be`):
