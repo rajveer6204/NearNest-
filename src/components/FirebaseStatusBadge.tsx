@@ -78,6 +78,10 @@ export const FirebaseStatusBadge: React.FC = () => {
                 <div><span className="text-gray-400">Project ID:</span> {firebaseConfig.projectId}</div>
                 <div><span className="text-gray-400">Auth Domain:</span> {firebaseConfig.authDomain}</div>
                 <div><span className="text-gray-400">Storage:</span> {firebaseConfig.storageBucket}</div>
+                <div><span className="text-gray-400">Sender ID:</span> {firebaseConfig.messagingSenderId}</div>
+                {firebaseConfig.measurementId && (
+                  <div><span className="text-gray-400">Measurement ID:</span> {firebaseConfig.measurementId}</div>
+                )}
               </div>
             </div>
 

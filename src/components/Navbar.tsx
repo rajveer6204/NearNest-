@@ -17,7 +17,6 @@ import {
 import { useLocation } from '../context/LocationContext';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { FirebaseStatusBadge } from './FirebaseStatusBadge';
 
 export const Navbar: React.FC = () => {
   const { location, detectLocation, setManualLocation } = useLocation();
@@ -38,27 +37,6 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-nearnest-border/70 shadow-sm">
-      {/* Top Banner: Realtime Sync & App Notification */}
-      <div className="bg-nearnest-bg border-b border-nearnest-border/50 py-1.5 px-4 text-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <FirebaseStatusBadge />
-            <span className="hidden md:inline text-nearnest-muted">
-              Live bi-directional sync with Android APK (<code className="text-nearnest-primary font-mono font-semibold">com.nearnest.app</code>)
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/download-app"
-              className="flex items-center gap-1.5 text-nearnest-primary hover:text-nearnest-primary-hover font-bold"
-            >
-              <Smartphone size={14} />
-              <span>Download Android APK</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-4">
@@ -174,6 +152,16 @@ export const Navbar: React.FC = () => {
 
           {/* Right Action Icons: Orders, Cart, User, APK */}
           <div className="flex items-center gap-2">
+            {/* Get Android App link */}
+            <Link
+              to="/download-app"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-2 text-nearnest-primary hover:bg-emerald-50 rounded-xl transition text-xs font-bold"
+              title="Download NearNest Android App"
+            >
+              <Smartphone size={15} />
+              <span>Get App</span>
+            </Link>
+
             {/* Orders shortcut */}
             <Link
               to="/orders"
