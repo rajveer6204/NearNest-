@@ -3,6 +3,19 @@
 > **Need It. Get It Nearby.**  
 > Hyperlocal Neighborhood Shopping Marketplace connecting residents with independent local shops within a **5 KM radius**.
 
+<div align="center">
+
+[![Live Website](https://img.shields.io/badge/🌐%20Live%20Website-nearnest--website.vercel.app-2E7D32?style=for-the-badge&logo=vercel&logoColor=white)](https://nearnest-website.vercel.app/)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://nearnest-website.vercel.app/)
+[![Backend](https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://nearnest-website.vercel.app/)
+
+### 🚀 Live Website: [https://nearnest-website.vercel.app/](https://nearnest-website.vercel.app/)
+
+| 🛒 [Customer Marketplace](https://nearnest-website.vercel.app/) | 🏪 [Seller Portal](https://nearnest-website.vercel.app/seller) | 🛡️ [Admin Dashboard](https://nearnest-website.vercel.app/admin) | 📱 [Download Android APK](https://nearnest-website.vercel.app/download-app) |
+|---|---|---|---|
+
+</div>
+
 ---
 
 ## 🔗 How the Website and Mobile APK are Connected
@@ -73,17 +86,20 @@ Both the **NearNest Android Application** (`mobile-app/NearNest--main`) and this
 
 ## 🚀 Running the Web Application
 
-### Prerequisites
-- Node.js (v18+ or v22+)
-- npm
+### Live URL
+[https://nearnest-website.vercel.app/](https://nearnest-website.vercel.app/)
 
-### 1. Start Development Server
+### Local Development Setup
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start development server
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 2. Build for Production
+### Build for Production
 ```bash
 npm run build
 ```
