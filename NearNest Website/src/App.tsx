@@ -13,6 +13,8 @@ import { CustomerOrders } from './pages/CustomerOrders';
 import { SellerPortal } from './pages/SellerPortal';
 import { AdminPortal } from './pages/AdminPortal';
 import { DownloadApp } from './pages/DownloadApp';
+import { LoginPage } from './pages/LoginPage';
+import { SignUpPage } from './pages/SignUpPage';
 
 export const App: React.FC = () => {
   return (
@@ -31,6 +33,8 @@ export const App: React.FC = () => {
                   <Route path="/seller" element={<SellerPortal />} />
                   <Route path="/admin" element={<AdminPortal />} />
                   <Route path="/download-app" element={<DownloadApp />} />
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/signup" element={<SignUpPage />} />
                 </Routes>
               </div>
               <CartDrawer />

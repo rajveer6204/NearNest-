@@ -27,6 +27,29 @@ import { useAuth } from '../context/AuthContext';
 export const AdminPortal: React.FC = () => {
   const { user } = useAuth();
   const adminName = user?.name || 'Rajveer';
+
+  // Enforce role separation for real authenticated accounts
+  if (!user || (!user.isDemo && user.role !== 'ADMIN')) {
+    return (
+      <div className="max-w-lg mx-auto py-20 px-4 text-center space-y-4">
+        <div className="w-16 h-16 rounded-full bg-violet-50 text-violet-600 mx-auto flex items-center justify-center">
+          <Shield size={28} />
+        </div>
+        <h2 className="text-xl font-black text-gray-900">Admin Access Required</h2>
+        <p className="text-xs text-gray-500">
+          You are currently signed in as {user ? `${user.name} (${user.role})` : 'a guest'}. Only authorized Admin accounts can access NearNest Administration.
+        </p>
+        <div className="flex justify-center gap-3 pt-2">
+          <a href="/login" className="px-5 py-2.5 bg-violet-600 text-white text-xs font-bold rounded-xl">
+            Login
+          </a>
+          <a href="/" className="px-5 py-2.5 bg-gray-100 text-gray-700 text-xs font-bold rounded-xl">
+            Back to Home
+          </a>
+        </div>
+      </div>
+    );
+  }
   const [activeTab, setActiveTab] = useState<'APPS' | 'SHOPS' | 'ORDERS' | 'USERS'>('APPS');
   const [applications, setApplications] = useState<SellerApplication[]>([]);
   const [shops, setShops] = useState<Shop[]>([]);

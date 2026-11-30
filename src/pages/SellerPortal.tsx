@@ -29,6 +29,29 @@ export const SellerPortal: React.FC = () => {
   const { user } = useAuth();
   const sellerShopId = user?.shopId || 's1';
 
+  // Enforce role separation for real authenticated accounts
+  if (!user || (!user.isDemo && user.role !== 'SELLER' && user.role !== 'ADMIN')) {
+    return (
+      <div className="max-w-lg mx-auto py-20 px-4 text-center space-y-4">
+        <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 mx-auto flex items-center justify-center">
+          <Store size={28} />
+        </div>
+        <h2 className="text-xl font-black text-gray-900">Seller Account Required</h2>
+        <p className="text-xs text-gray-500">
+          Please log in with a Seller account or register your shop to access the Seller Portal.
+        </p>
+        <div className="flex justify-center gap-3 pt-2">
+          <a href="/login" className="px-5 py-2.5 bg-blue-600 text-white text-xs font-bold rounded-xl">
+            Login
+          </a>
+          <a href="/signup" className="px-5 py-2.5 bg-gray-100 text-gray-700 text-xs font-bold rounded-xl">
+            Register Shop
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   const [activeTab, setActiveTab] = useState<'ORDERS' | 'INVENTORY' | 'PROFILE'>('ORDERS');
   const [orders, setOrders] = useState<Order[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -123,6 +146,14 @@ export const SellerPortal: React.FC = () => {
     <div className="min-h-screen pb-20">
       {/* Top Banner */}
       <div className="bg-white border-b border-gray-100 py-4 px-4 sm:px-6">
+        {!user.isDemo && user.role === 'SELLER' && user.approvalStatus !== 'APPROVED' && (
+          <div className="max-w-7xl mx-auto mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2.5">
+            <AlertCircle size={16} className="text-amber-600 shrink-0" />
+            <span>
+              <b>Application Status: {user.approvalStatus || 'PENDING'}</b> — Your seller registration has been submitted to NearNest Admin. Once approved, you can publish products and receive live orders.
+            </span>
+          </div>
+        )}
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700">

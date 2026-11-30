@@ -12,6 +12,7 @@ import {
   Compass,
   LogOut,
   LogIn,
+  UserPlus,
   Crosshair,
   PackageCheck
 } from 'lucide-react';
@@ -109,48 +110,54 @@ export const Navbar: React.FC = () => {
 
           {/* Role Navigation Pills */}
           <div className="hidden lg:flex items-center bg-gray-100/90 p-1 rounded-xl gap-1 text-xs font-bold">
-            <button
-              onClick={() => {
-                switchRole('CUSTOMER');
-                navigate('/');
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
-                user?.role === 'CUSTOMER' && routerLocation.pathname === '/'
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-gray-600 hover:text-emerald-700 hover:bg-emerald-50/70'
-              }`}
-            >
-              <Compass size={14} />
-              <span>Customer</span>
-            </button>
-            <button
-              onClick={() => {
-                switchRole('SELLER');
-                navigate('/seller');
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
-                user?.role === 'SELLER' || routerLocation.pathname.startsWith('/seller')
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-600 hover:text-blue-700 hover:bg-blue-50/70'
-              }`}
-            >
-              <Store size={14} />
-              <span>Seller Portal</span>
-            </button>
-            <button
-              onClick={() => {
-                switchRole('ADMIN');
-                navigate('/admin');
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
-                user?.role === 'ADMIN' || routerLocation.pathname.startsWith('/admin')
-                  ? 'bg-violet-600 text-white shadow-sm'
-                  : 'text-gray-600 hover:text-violet-700 hover:bg-violet-50/70'
-              }`}
-            >
-              <Shield size={14} />
-              <span>Admin</span>
-            </button>
+            {(!user || user.isDemo || user.role === 'CUSTOMER' || user.role === 'ADMIN') && (
+              <button
+                onClick={() => {
+                  if (!user || user.isDemo) switchRole('CUSTOMER');
+                  navigate('/');
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
+                  (user?.role === 'CUSTOMER' || !user) && routerLocation.pathname === '/'
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'text-gray-600 hover:text-emerald-700 hover:bg-emerald-50/70'
+                }`}
+              >
+                <Compass size={14} />
+                <span>Customer</span>
+              </button>
+            )}
+            {(!user || user.isDemo || user.role === 'SELLER' || user.role === 'ADMIN') && (
+              <button
+                onClick={() => {
+                  if (!user || user.isDemo) switchRole('SELLER');
+                  navigate('/seller');
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
+                  user?.role === 'SELLER' || routerLocation.pathname.startsWith('/seller')
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-gray-600 hover:text-blue-700 hover:bg-blue-50/70'
+                }`}
+              >
+                <Store size={14} />
+                <span>Seller Portal</span>
+              </button>
+            )}
+            {(!user || user.isDemo || user.role === 'ADMIN') && (
+              <button
+                onClick={() => {
+                  if (!user || user.isDemo) switchRole('ADMIN');
+                  navigate('/admin');
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
+                  user?.role === 'ADMIN' || routerLocation.pathname.startsWith('/admin')
+                    ? 'bg-violet-600 text-white shadow-sm'
+                    : 'text-gray-600 hover:text-violet-700 hover:bg-violet-50/70'
+                }`}
+              >
+                <Shield size={14} />
+                <span>Admin</span>
+              </button>
+            )}
           </div>
 
           {/* Right Action Icons: Orders, Cart, User, APK */}
@@ -192,7 +199,25 @@ export const Navbar: React.FC = () => {
               </span>
             </button>
 
-            {/* User Profile Menu */}
+            {/* Login / Sign Up buttons when logged out, or User Profile Menu when logged in */}
+            {!user ? (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Link
+                  to="/login"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-nearnest-primary text-nearnest-primary hover:bg-emerald-50 transition text-xs font-bold"
+                >
+                  <LogIn size={14} />
+                  <span>Login</span>
+                </Link>
+                <Link
+                  to="/signup"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition text-xs font-bold"
+                >
+                  <UserPlus size={14} />
+                  <span>Sign Up</span>
+                </Link>
+              </div>
+            ) : (
             <div className="relative">
               <button
                 onClick={() => setShowUserMenu(!showUserMenu)}
@@ -208,103 +233,120 @@ export const Navbar: React.FC = () => {
                   {user?.name ? user.name[0].toUpperCase() : <User size={16} />}
                 </div>
                 <div className="hidden xl:block text-left pr-1">
-                  <div className="text-xs font-bold text-gray-900 truncate max-w-[90px]">{user?.name || 'Guest'}</div>
-                  <div className="text-[10px] text-gray-400 capitalize">{user?.role?.toLowerCase() || 'Customer'}</div>
+                  <div className="text-xs font-bold text-gray-900 truncate max-w-[90px]">{user.name}</div>
+                  <div className="text-[10px] text-gray-400 capitalize">
+                    {user.role.toLowerCase()}{user.isDemo ? ' (Demo)' : ''}
+                  </div>
                 </div>
                 <ChevronDown size={14} className="text-gray-400 hidden xl:block" />
               </button>
 
               {showUserMenu && (
-                <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 z-50 animate-fadeIn">
+                <div className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 z-50 animate-fadeIn">
                   <div className="px-3 py-2 border-b border-gray-100">
-                    <div className="text-xs font-bold text-gray-900">{user?.name || 'Guest User'}</div>
-                    <div className="text-[11px] text-gray-400 truncate">{user?.email || 'Not signed in'}</div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs font-bold text-gray-900 truncate">{user.name}</div>
+                      {user.isDemo && (
+                        <span className="px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-amber-100 text-amber-800 uppercase">
+                          Demo
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-gray-400 truncate">{user.email}</div>
                     <div className={`mt-1 inline-block px-2 py-0.5 text-[10px] font-bold rounded-full ${
-                      user?.role === 'ADMIN'
+                      user.role === 'ADMIN'
                         ? 'bg-violet-100 text-violet-700'
-                        : user?.role === 'SELLER'
+                        : user.role === 'SELLER'
                         ? 'bg-blue-100 text-blue-700'
                         : 'bg-emerald-100 text-emerald-700'
                     }`}>
-                      {user ? `${user.role} Role Active` : 'Guest Session'}
+                      {user.role} Role Active
                     </div>
                   </div>
 
-                  <div className="py-1">
-                    <button
-                      onClick={() => {
-                        switchRole('CUSTOMER');
-                        navigate('/');
-                        setShowUserMenu(false);
-                      }}
-                      className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
-                        user?.role === 'CUSTOMER'
-                          ? 'bg-emerald-50 text-emerald-700 font-bold'
-                          : 'text-gray-700 hover:bg-emerald-50 hover:text-emerald-700'
-                      }`}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                      <span>Switch to Customer Mode</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        switchRole('SELLER');
-                        navigate('/seller');
-                        setShowUserMenu(false);
-                      }}
-                      className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
-                        user?.role === 'SELLER'
-                          ? 'bg-blue-50 text-blue-700 font-bold'
-                          : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'
-                      }`}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-blue-500" />
-                      <span>Switch to Seller Dashboard</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        switchRole('ADMIN');
-                        navigate('/admin');
-                        setShowUserMenu(false);
-                      }}
-                      className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
-                        user?.role === 'ADMIN'
-                          ? 'bg-violet-50 text-violet-700 font-bold'
-                          : 'text-gray-700 hover:bg-violet-50 hover:text-violet-700'
-                      }`}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-violet-500" />
-                      <span>Switch to Admin Portal</span>
-                    </button>
-                  </div>
+                  {user.isDemo && (
+                    <div className="py-1">
+                      <button
+                        onClick={() => {
+                          switchRole('CUSTOMER');
+                          navigate('/');
+                          setShowUserMenu(false);
+                        }}
+                        className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
+                          user.role === 'CUSTOMER'
+                            ? 'bg-emerald-50 text-emerald-700 font-bold'
+                            : 'text-gray-700 hover:bg-emerald-50 hover:text-emerald-700'
+                        }`}
+                      >
+                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                        <span>Switch to Customer Mode</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          switchRole('SELLER');
+                          navigate('/seller');
+                          setShowUserMenu(false);
+                        }}
+                        className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
+                          user.role === 'SELLER'
+                            ? 'bg-blue-50 text-blue-700 font-bold'
+                            : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'
+                        }`}
+                      >
+                        <span className="w-2 h-2 rounded-full bg-blue-500" />
+                        <span>Switch to Seller Dashboard</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          switchRole('ADMIN');
+                          navigate('/admin');
+                          setShowUserMenu(false);
+                        }}
+                        className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
+                          user.role === 'ADMIN'
+                            ? 'bg-violet-50 text-violet-700 font-bold'
+                            : 'text-gray-700 hover:bg-violet-50 hover:text-violet-700'
+                        }`}
+                      >
+                        <span className="w-2 h-2 rounded-full bg-violet-500" />
+                        <span>Switch to Admin Portal</span>
+                      </button>
+                    </div>
+                  )}
 
                   <div className="border-t border-gray-100 pt-1 space-y-1">
-                    <button
-                      onClick={() => {
-                        setShowUserMenu(false);
-                        setShowAuthModal(true);
-                      }}
+                    <Link
+                      to="/login"
+                      onClick={() => setShowUserMenu(false)}
                       className="w-full text-left px-3 py-1.5 text-xs text-nearnest-primary hover:bg-emerald-50 rounded-lg transition flex items-center gap-2 font-semibold"
                     >
                       <LogIn size={14} />
-                      <span>{user ? 'Sign In / Switch Account' : 'Sign In'}</span>
+                      <span>Login with Different Account</span>
+                    </Link>
+                    <Link
+                      to="/signup"
+                      onClick={() => setShowUserMenu(false)}
+                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-50 rounded-lg transition flex items-center gap-2 font-semibold"
+                    >
+                      <UserPlus size={14} />
+                      <span>Create New Account</span>
+                    </Link>
+                    <button
+                      onClick={async () => {
+                        await logout();
+                        setShowUserMenu(false);
+                        navigate('/');
+                      }}
+                      className="w-full text-left px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg transition flex items-center gap-2 font-semibold"
+                    >
+                      <LogOut size={14} />
+                      <span>Logout</span>
                     </button>
-                    {user && (
-                      <button
-                        onClick={() => {
-                          logout();
-                          setShowUserMenu(false);
-                        }}
-                        className="w-full text-left px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg transition flex items-center gap-2"
-                      >
-                        <LogOut size={14} />
-                        <span>Sign Out</span>
-                      </button>
-                    )}
                   </div>
                 </div>
               )}
             </div>
+            )}
           </div>
         </div>
       </div>
