@@ -9,7 +9,8 @@ import {
   Package,
   Clock,
   Sparkles,
-  AlertTriangle
+  AlertTriangle,
+  Award
 } from 'lucide-react';
 import { SellerApplication, Shop, Order } from '../types';
 import {
@@ -106,13 +107,16 @@ export const AdminPortal: React.FC = () => {
               R
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-black text-gray-900">NearNest Administration</h1>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-nearnest-primary">
-                  Super Admin: {adminName}
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-nearnest-primary">
+                  Co-Founder: Rajveer Singh
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                  Admin: {adminName}
                 </span>
               </div>
-              <p className="text-xs text-gray-400">Welcome, <b>{adminName}</b> • Connected to {firebaseConfig.projectId}</p>
+              <p className="text-xs text-gray-400">Welcome, <b>Rajveer Singh</b> • Connected to {firebaseConfig.projectId}</p>
             </div>
           </div>
 
@@ -139,6 +143,37 @@ export const AdminPortal: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+        {/* Co-Founder Spotlight Card */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-emerald-900 via-emerald-800 to-nearnest-primary rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+          <div className="flex items-center gap-4 relative z-10">
+            <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl font-black text-white shadow-inner shrink-0">
+              RS
+            </div>
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider">
+                <Award size={12} />
+                <span>Co-Founder • NearNest</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight">Rajveer Singh</h2>
+              <p className="text-xs text-emerald-100/90">
+                Co-Founder & Platform Lead • Hyperlocal 5 KM Neighborhood Commerce
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 relative z-10">
+            <div className="px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 text-xs">
+              <div className="text-[10px] text-emerald-200 uppercase font-bold">Role</div>
+              <div className="font-extrabold">Co-Founder & Admin</div>
+            </div>
+            <div className="px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 text-xs">
+              <div className="text-[10px] text-emerald-200 uppercase font-bold">Platform</div>
+              <div className="font-extrabold">Web + Android App</div>
+            </div>
+          </div>
+        </div>
+
         {/* Metric Cards Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-1">
