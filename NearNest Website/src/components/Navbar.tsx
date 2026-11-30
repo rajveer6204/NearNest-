@@ -116,8 +116,8 @@ export const Navbar: React.FC = () => {
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
                 user?.role === 'CUSTOMER' && routerLocation.pathname === '/'
-                  ? 'bg-white text-nearnest-primary shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'text-gray-600 hover:text-emerald-700 hover:bg-emerald-50/70'
               }`}
             >
               <Compass size={14} />
@@ -130,8 +130,8 @@ export const Navbar: React.FC = () => {
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
                 user?.role === 'SELLER' || routerLocation.pathname.startsWith('/seller')
-                  ? 'bg-white text-nearnest-primary shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-gray-600 hover:text-blue-700 hover:bg-blue-50/70'
               }`}
             >
               <Store size={14} />
@@ -144,8 +144,8 @@ export const Navbar: React.FC = () => {
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
                 user?.role === 'ADMIN' || routerLocation.pathname.startsWith('/admin')
-                  ? 'bg-white text-nearnest-primary shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-violet-600 text-white shadow-sm'
+                  : 'text-gray-600 hover:text-violet-700 hover:bg-violet-50/70'
               }`}
             >
               <Shield size={14} />
@@ -198,7 +198,13 @@ export const Navbar: React.FC = () => {
                 onClick={() => setShowUserMenu(!showUserMenu)}
                 className="flex items-center gap-2 p-1.5 rounded-xl border border-gray-200 hover:border-nearnest-primary hover:bg-gray-50 transition"
               >
-                <div className="w-8 h-8 rounded-lg bg-emerald-100 text-nearnest-primary font-bold text-xs flex items-center justify-center">
+                <div className={`w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center ${
+                  user?.role === 'ADMIN'
+                    ? 'bg-violet-100 text-violet-700'
+                    : user?.role === 'SELLER'
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'bg-emerald-100 text-emerald-700'
+                }`}>
                   {user?.name ? user.name[0].toUpperCase() : <User size={16} />}
                 </div>
                 <div className="hidden xl:block text-left pr-1">
@@ -213,7 +219,13 @@ export const Navbar: React.FC = () => {
                   <div className="px-3 py-2 border-b border-gray-100">
                     <div className="text-xs font-bold text-gray-900">{user?.name || 'Guest User'}</div>
                     <div className="text-[11px] text-gray-400 truncate">{user?.email || 'Not signed in'}</div>
-                    <div className="mt-1 inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-nearnest-primary">
+                    <div className={`mt-1 inline-block px-2 py-0.5 text-[10px] font-bold rounded-full ${
+                      user?.role === 'ADMIN'
+                        ? 'bg-violet-100 text-violet-700'
+                        : user?.role === 'SELLER'
+                        ? 'bg-blue-100 text-blue-700'
+                        : 'bg-emerald-100 text-emerald-700'
+                    }`}>
                       {user ? `${user.role} Role Active` : 'Guest Session'}
                     </div>
                   </div>
@@ -225,9 +237,14 @@ export const Navbar: React.FC = () => {
                         navigate('/');
                         setShowUserMenu(false);
                       }}
-                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nearnest-primary rounded-lg transition"
+                      className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
+                        user?.role === 'CUSTOMER'
+                          ? 'bg-emerald-50 text-emerald-700 font-bold'
+                          : 'text-gray-700 hover:bg-emerald-50 hover:text-emerald-700'
+                      }`}
                     >
-                      Switch to Customer Mode
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span>Switch to Customer Mode</span>
                     </button>
                     <button
                       onClick={() => {
@@ -235,9 +252,14 @@ export const Navbar: React.FC = () => {
                         navigate('/seller');
                         setShowUserMenu(false);
                       }}
-                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nearnest-primary rounded-lg transition"
+                      className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
+                        user?.role === 'SELLER'
+                          ? 'bg-blue-50 text-blue-700 font-bold'
+                          : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'
+                      }`}
                     >
-                      Switch to Seller Dashboard
+                      <span className="w-2 h-2 rounded-full bg-blue-500" />
+                      <span>Switch to Seller Dashboard</span>
                     </button>
                     <button
                       onClick={() => {
@@ -245,9 +267,14 @@ export const Navbar: React.FC = () => {
                         navigate('/admin');
                         setShowUserMenu(false);
                       }}
-                      className="w-full text-left px-3 py-1.5 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nearnest-primary rounded-lg transition"
+                      className={`w-full text-left px-3 py-1.5 text-xs rounded-lg transition flex items-center gap-2 ${
+                        user?.role === 'ADMIN'
+                          ? 'bg-violet-50 text-violet-700 font-bold'
+                          : 'text-gray-700 hover:bg-violet-50 hover:text-violet-700'
+                      }`}
                     >
-                      Switch to Admin Portal
+                      <span className="w-2 h-2 rounded-full bg-violet-500" />
+                      <span>Switch to Admin Portal</span>
                     </button>
                   </div>
 

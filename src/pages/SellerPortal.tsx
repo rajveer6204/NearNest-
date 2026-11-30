@@ -125,13 +125,13 @@ export const SellerPortal: React.FC = () => {
       <div className="bg-white border-b border-gray-100 py-4 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-nearnest-primary">
+            <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700">
               <Store size={22} />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-black text-gray-900">{shop?.shopName || 'Fresh Mart Store'}</h1>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-nearnest-primary">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
                   Verified Seller
                 </span>
               </div>
@@ -202,7 +202,7 @@ export const SellerPortal: React.FC = () => {
             onClick={() => setActiveTab('ORDERS')}
             className={`px-4 py-2 rounded-xl transition ${
               activeTab === 'ORDERS'
-                ? 'bg-nearnest-primary text-white shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-gray-500 hover:text-gray-900'
             }`}
           >
@@ -212,7 +212,7 @@ export const SellerPortal: React.FC = () => {
             onClick={() => setActiveTab('INVENTORY')}
             className={`px-4 py-2 rounded-xl transition ${
               activeTab === 'INVENTORY'
-                ? 'bg-nearnest-primary text-white shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-gray-500 hover:text-gray-900'
             }`}
           >

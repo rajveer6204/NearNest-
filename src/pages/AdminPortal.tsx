@@ -103,13 +103,13 @@ export const AdminPortal: React.FC = () => {
       <div className="bg-white border-b border-gray-100 py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center text-nearnest-primary shadow-sm font-black text-lg">
+            <div className="w-11 h-11 rounded-2xl bg-violet-100 flex items-center justify-center text-violet-700 shadow-sm font-black text-lg">
               R
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-black text-gray-900">NearNest Administration</h1>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-nearnest-primary">
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">
                   Co-Founder: Rajveer Singh
                 </span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
@@ -125,7 +125,7 @@ export const AdminPortal: React.FC = () => {
             <button
               onClick={handleSeedFirebase}
               disabled={seeding}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-nearnest-primary text-white hover:bg-nearnest-primary-hover shadow-md hover:shadow-lg transition disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 shadow-md hover:shadow-lg transition disabled:opacity-50"
               title="Populate Cloud Firestore with verified shops and products"
             >
               <Database size={15} />
@@ -144,7 +144,7 @@ export const AdminPortal: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
         {/* Co-Founder Spotlight Card */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-emerald-900 via-emerald-800 to-nearnest-primary rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-violet-900 to-purple-700 rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
           <div className="flex items-center gap-4 relative z-10">
             <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl font-black text-white shadow-inner shrink-0">
@@ -156,7 +156,7 @@ export const AdminPortal: React.FC = () => {
                 <span>Co-Founder • NearNest</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black tracking-tight">Rajveer Singh</h2>
-              <p className="text-xs text-emerald-100/90">
+              <p className="text-xs text-violet-100/90">
                 Co-Founder & Platform Lead • Hyperlocal 5 KM Neighborhood Commerce
               </p>
             </div>
@@ -164,11 +164,11 @@ export const AdminPortal: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2 relative z-10">
             <div className="px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 text-xs">
-              <div className="text-[10px] text-emerald-200 uppercase font-bold">Role</div>
+              <div className="text-[10px] text-violet-200 uppercase font-bold">Role</div>
               <div className="font-extrabold">Co-Founder & Admin</div>
             </div>
             <div className="px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 text-xs">
-              <div className="text-[10px] text-emerald-200 uppercase font-bold">Platform</div>
+              <div className="text-[10px] text-violet-200 uppercase font-bold">Platform</div>
               <div className="font-extrabold">Web + Android App</div>
             </div>
           </div>
@@ -219,7 +219,7 @@ export const AdminPortal: React.FC = () => {
             onClick={() => setActiveTab('APPS')}
             className={`px-4 py-2 rounded-xl transition ${
               activeTab === 'APPS'
-                ? 'bg-nearnest-primary text-white shadow-sm'
+                ? 'bg-violet-600 text-white shadow-sm'
                 : 'text-gray-500 hover:text-gray-900'
             }`}
           >
@@ -229,7 +229,7 @@ export const AdminPortal: React.FC = () => {
             onClick={() => setActiveTab('SHOPS')}
             className={`px-4 py-2 rounded-xl transition ${
               activeTab === 'SHOPS'
-                ? 'bg-nearnest-primary text-white shadow-sm'
+                ? 'bg-violet-600 text-white shadow-sm'
                 : 'text-gray-500 hover:text-gray-900'
             }`}
           >
@@ -239,7 +239,7 @@ export const AdminPortal: React.FC = () => {
             onClick={() => setActiveTab('ORDERS')}
             className={`px-4 py-2 rounded-xl transition ${
               activeTab === 'ORDERS'
-                ? 'bg-nearnest-primary text-white shadow-sm'
+                ? 'bg-violet-600 text-white shadow-sm'
                 : 'text-gray-500 hover:text-gray-900'
             }`}
           >
@@ -249,7 +249,7 @@ export const AdminPortal: React.FC = () => {
             onClick={() => setActiveTab('USERS')}
             className={`px-4 py-2 rounded-xl transition ${
               activeTab === 'USERS'
-                ? 'bg-nearnest-primary text-white shadow-sm'
+                ? 'bg-violet-600 text-white shadow-sm'
                 : 'text-gray-500 hover:text-gray-900'
             }`}
           >

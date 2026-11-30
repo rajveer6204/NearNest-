@@ -73,7 +73,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => handleQuickLogin('ADMIN')}
-              className="flex flex-col items-center gap-1 p-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-nearnest-primary transition text-xs font-bold"
+              className="flex flex-col items-center gap-1 p-2.5 rounded-2xl border border-violet-200 bg-violet-50/70 hover:bg-violet-100 text-violet-700 transition text-xs font-bold"
             >
               <Shield size={16} />
               <span>Rajveer (Admin)</span>
@@ -81,7 +81,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => handleQuickLogin('SELLER')}
-              className="flex flex-col items-center gap-1 p-2.5 rounded-2xl border border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-200 text-gray-700 hover:text-nearnest-primary transition text-xs font-bold"
+              className="flex flex-col items-center gap-1 p-2.5 rounded-2xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-700 transition text-xs font-bold"
             >
               <Store size={16} />
               <span>Seller</span>
@@ -89,7 +89,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => handleQuickLogin('CUSTOMER')}
-              className="flex flex-col items-center gap-1 p-2.5 rounded-2xl border border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-200 text-gray-700 hover:text-nearnest-primary transition text-xs font-bold"
+              className="flex flex-col items-center gap-1 p-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-700 transition text-xs font-bold"
             >
               <Compass size={16} />
               <span>Customer</span>
