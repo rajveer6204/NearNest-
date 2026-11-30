@@ -9,7 +9,8 @@ import {
   ShieldCheck,
   Zap,
   Bell,
-  MapPin
+  MapPin,
+  ExternalLink
 } from 'lucide-react';
 import { firebaseConfig } from '../services/firebase';
 
@@ -21,32 +22,43 @@ export const DownloadApp: React.FC = () => {
         <div className="max-w-5xl mx-auto text-center space-y-5 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-emerald-200 text-xs font-bold border border-white/15">
             <Smartphone size={14} />
-            <span>NearNest Mobile Edition (Android APK)</span>
+            <span>Android App | v1.0.0</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
-            Take Your Neighborhood <br className="hidden sm:inline" />
-            <span className="text-emerald-300">Everywhere You Go</span>
+            Your Neighborhood. <br className="hidden sm:inline" />
+            <span className="text-emerald-300">One App.</span>
           </h1>
 
           <p className="text-sm sm:text-base text-emerald-100 max-w-2xl mx-auto font-medium">
-            Get NearNest on your Android device. Download and install the APK to explore nearby shops and essentials.
+            Discover nearby shops, explore everyday essentials and connect with local stores around you with NearNest.
           </p>
 
           {/* Download APK Action Buttons */}
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="/NearNest.apk"
-              download="NearNest.apk"
+              href="https://github.com/rajveer6204/NearNest-/releases/download/v1.0.0/app-debug.apk"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-4 bg-white text-nearnest-primary rounded-2xl font-extrabold text-sm hover:bg-emerald-50 shadow-2xl hover:scale-105 transition flex items-center gap-3 group"
             >
               <Download size={20} className="group-hover:translate-y-0.5 transition" />
               <span>Download Android App</span>
             </a>
+
+            <a
+              href="https://github.com/rajveer6204/NearNest-/releases/tag/v1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-4 bg-white/10 text-white border border-white/25 rounded-2xl font-bold text-sm hover:bg-white/20 transition flex items-center gap-2"
+            >
+              <span>View GitHub Release</span>
+              <ExternalLink size={16} />
+            </a>
           </div>
 
           <p className="text-xs text-emerald-200/80">
-            Android installation may require permission to install apps from unknown sources.
+            Download the APK and install NearNest on your Android device. You may need to allow installation from unknown sources.
           </p>
         </div>
       </div>
