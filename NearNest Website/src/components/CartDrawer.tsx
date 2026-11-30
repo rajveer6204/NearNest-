@@ -26,7 +26,7 @@ export const CartDrawer: React.FC = () => {
       {/* Backdrop */}
       <div
         onClick={() => setIsDrawerOpen(false)}
-        className="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity animate-fadeIn"
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity animate-fadeIn"
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
@@ -105,7 +105,7 @@ export const CartDrawer: React.FC = () => {
                     </div>
 
                     {/* Stepper */}
-                    <div className="flex items-center bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs text-xs font-bold shrink-0">
+                    <div className="flex items-center bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm text-xs font-bold shrink-0">
                       <button
                         onClick={() => updateQuantity(item.product.productId, -1)}
                         className="px-2 py-1.5 hover:bg-gray-100 transition text-gray-600"

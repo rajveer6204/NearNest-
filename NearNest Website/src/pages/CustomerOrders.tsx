@@ -81,19 +81,19 @@ export const CustomerOrders: React.FC = () => {
           <div className="flex gap-1 bg-gray-100 p-1 rounded-xl text-xs font-bold">
             <button
               onClick={() => setActiveFilter('ALL')}
-              className={`px-3 py-1 rounded-lg transition ${activeFilter === 'ALL' ? 'bg-white shadow-xs text-gray-900' : 'text-gray-500'}`}
+              className={`px-3 py-1 rounded-lg transition ${activeFilter === 'ALL' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'}`}
             >
               All ({orders.length})
             </button>
             <button
               onClick={() => setActiveFilter('ACTIVE')}
-              className={`px-3 py-1 rounded-lg transition ${activeFilter === 'ACTIVE' ? 'bg-white shadow-xs text-nearnest-primary' : 'text-gray-500'}`}
+              className={`px-3 py-1 rounded-lg transition ${activeFilter === 'ACTIVE' ? 'bg-white shadow-sm text-nearnest-primary' : 'text-gray-500'}`}
             >
               Active
             </button>
             <button
               onClick={() => setActiveFilter('COMPLETED')}
-              className={`px-3 py-1 rounded-lg transition ${activeFilter === 'COMPLETED' ? 'bg-white shadow-xs text-gray-900' : 'text-gray-500'}`}
+              className={`px-3 py-1 rounded-lg transition ${activeFilter === 'COMPLETED' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'}`}
             >
               Delivered
             </button>

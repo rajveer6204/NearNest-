@@ -96,7 +96,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateQuantity = (productId: string, delta: number) => {
     setCart(prev => {
-      return prev
+      const updated = prev
         .map(item => {
           if (item.product.productId === productId) {
             const newQty = item.quantity + delta;
@@ -105,6 +105,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return item;
         })
         .filter((item): item is CartItem => item !== null);
+
+      if (updated.length === 0) {
+        setActiveShopId(null);
+        setActiveShopName(null);
+      }
+      return updated;
     });
   };
 

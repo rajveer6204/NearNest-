@@ -11,12 +11,14 @@ import {
   Shield,
   Compass,
   LogOut,
+  LogIn,
   Crosshair,
   PackageCheck
 } from 'lucide-react';
 import { useLocation } from '../context/LocationContext';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { AuthModal } from './AuthModal';
 
 export const Navbar: React.FC = () => {
   const { location, detectLocation, setManualLocation } = useLocation();
@@ -27,6 +29,7 @@ export const Navbar: React.FC = () => {
 
   const [showLocationMenu, setShowLocationMenu] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const presetLocations = [
     { name: 'Sector 12, Main Market', lat: 28.6189, lng: 77.2140 },
@@ -208,10 +211,10 @@ export const Navbar: React.FC = () => {
               {showUserMenu && (
                 <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 z-50 animate-fadeIn">
                   <div className="px-3 py-2 border-b border-gray-100">
-                    <div className="text-xs font-bold text-gray-900">{user?.name}</div>
-                    <div className="text-[11px] text-gray-400 truncate">{user?.email}</div>
+                    <div className="text-xs font-bold text-gray-900">{user?.name || 'Guest User'}</div>
+                    <div className="text-[11px] text-gray-400 truncate">{user?.email || 'Not signed in'}</div>
                     <div className="mt-1 inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-nearnest-primary">
-                      {user?.role} Role Active
+                      {user ? `${user.role} Role Active` : 'Guest Session'}
                     </div>
                   </div>
 
@@ -248,17 +251,29 @@ export const Navbar: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="border-t border-gray-100 pt-1">
+                  <div className="border-t border-gray-100 pt-1 space-y-1">
                     <button
                       onClick={() => {
-                        logout();
                         setShowUserMenu(false);
+                        setShowAuthModal(true);
                       }}
-                      className="w-full text-left px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg transition flex items-center gap-2"
+                      className="w-full text-left px-3 py-1.5 text-xs text-nearnest-primary hover:bg-emerald-50 rounded-lg transition flex items-center gap-2 font-semibold"
                     >
-                      <LogOut size={14} />
-                      <span>Sign Out</span>
+                      <LogIn size={14} />
+                      <span>{user ? 'Sign In / Switch Account' : 'Sign In'}</span>
                     </button>
+                    {user && (
+                      <button
+                        onClick={() => {
+                          logout();
+                          setShowUserMenu(false);
+                        }}
+                        className="w-full text-left px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg transition flex items-center gap-2"
+                      >
+                        <LogOut size={14} />
+                        <span>Sign Out</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
@@ -266,6 +281,8 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
     </header>
   );
 };

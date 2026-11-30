@@ -36,12 +36,13 @@ export const DownloadApp: React.FC = () => {
           {/* Download APK Action Buttons */}
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="/NearNest.apk"
-              download="NearNest.apk"
+              href="https://github.com/rajveer6204/NearNest-/releases"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-4 bg-white text-nearnest-primary rounded-2xl font-extrabold text-sm hover:bg-emerald-50 shadow-2xl hover:scale-105 transition flex items-center gap-3 group"
             >
               <Download size={20} className="group-hover:translate-y-0.5 transition" />
-              <span>Download NearNest APK (v1.0)</span>
+              <span>Get NearNest APK (GitHub Releases)</span>
             </a>
           </div>
 
@@ -84,9 +85,9 @@ export const DownloadApp: React.FC = () => {
 
             {/* QR Code Card */}
             <div className="p-6 bg-gradient-to-br from-gray-50 to-emerald-50/50 rounded-3xl border border-gray-200 text-center space-y-3 shrink-0 shadow-sm">
-              <div className="w-40 h-40 bg-white rounded-2xl p-2 mx-auto border border-gray-200 flex items-center justify-center shadow-xs">
+              <div className="w-40 h-40 bg-white rounded-2xl p-2 mx-auto border border-gray-200 flex items-center justify-center shadow-sm">
                 <img
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://nearnest.app/download"
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://nearnest-website.vercel.app/download-app"
                   alt="QR Code"
                   className="w-full h-full object-contain"
                 />

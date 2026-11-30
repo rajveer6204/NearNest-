@@ -33,6 +33,7 @@ export const CheckoutPage: React.FC = () => {
   const [paymentMethod, setPaymentMethod] = useState<'COD' | 'UPI'>('COD');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
+  const [confirmedShopName, setConfirmedShopName] = useState<string>('');
 
   if (cart.length === 0 && !placedOrderId) {
     return (
@@ -91,7 +92,9 @@ export const CheckoutPage: React.FC = () => {
     };
 
     try {
+      const shopLabel = activeShopName || 'Neighborhood Store';
       const orderId = await createOrderInFirestore(newOrder);
+      setConfirmedShopName(shopLabel);
       setPlacedOrderId(orderId);
       clearCart();
 
@@ -126,7 +129,7 @@ export const CheckoutPage: React.FC = () => {
               Order Placed Successfully!
             </h1>
             <p className="text-sm text-gray-500 max-w-md mx-auto">
-              Your order has been transmitted directly to <b>{activeShopName}</b>. The shopkeeper will prepare your items for immediate neighborhood delivery.
+              Your order has been transmitted directly to <b>{confirmedShopName || 'the neighborhood store'}</b>. The shopkeeper will prepare your items for immediate neighborhood delivery.
             </p>
           </div>
 

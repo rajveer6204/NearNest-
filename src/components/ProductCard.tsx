@@ -29,7 +29,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, showShopName 
             </span>
           )}
           {!product.isAvailable && (
-            <div className="absolute inset-0 bg-white/80 backdrop-blur-xs flex items-center justify-center font-bold text-xs text-red-600">
+            <div className="absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center font-bold text-xs text-red-600">
               Out of Stock
             </div>
           )}

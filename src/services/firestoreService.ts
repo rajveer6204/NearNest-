@@ -163,12 +163,26 @@ export const subscribeOrders = (
     return onSnapshot(
       q,
       (snapshot) => {
-        const orders: Order[] = [];
+        const remoteOrders: Order[] = [];
         snapshot.forEach((docSnap) => {
-          orders.push({ ...docSnap.data(), orderId: docSnap.id } as Order);
+          remoteOrders.push({ ...docSnap.data(), orderId: docSnap.id } as Order);
         });
-        setCache(STORAGE_KEY_ORDERS, orders);
-        onUpdate(orders);
+
+        // Merge with locally cached orders that might not be in Firestore yet (e.g. demo/offline mode)
+        const cached = getCache<Order[]>(STORAGE_KEY_ORDERS, []);
+        const remoteIds = new Set(remoteOrders.map(o => o.orderId));
+        const localOnly = cached.filter(o => {
+          if (remoteIds.has(o.orderId)) return false;
+          if (filter.role === 'CUSTOMER' && filter.uid) return o.customerUid === filter.uid;
+          if (filter.role === 'SELLER' && filter.shopId) return o.shopId === filter.shopId;
+          return true;
+        });
+
+        const merged = [...remoteOrders, ...localOnly].sort((a, b) => b.createdAt - a.createdAt);
+        if (filter.role === 'ADMIN') {
+          setCache(STORAGE_KEY_ORDERS, merged);
+        }
+        onUpdate(merged);
       },
       (error) => {
         console.warn('Firestore subscribeOrders notice:', error.message);
@@ -178,6 +192,7 @@ export const subscribeOrders = (
         } else if (filter.role === 'SELLER' && filter.shopId) {
           cached = cached.filter(o => o.shopId === filter.shopId);
         }
+        cached.sort((a, b) => b.createdAt - a.createdAt);
         onUpdate(cached);
       }
     );

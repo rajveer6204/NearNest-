@@ -102,7 +102,7 @@ export const AdminPortal: React.FC = () => {
       <div className="bg-white border-b border-gray-100 py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center text-nearnest-primary shadow-xs font-black text-lg">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center text-nearnest-primary shadow-sm font-black text-lg">
               R
             </div>
             <div>

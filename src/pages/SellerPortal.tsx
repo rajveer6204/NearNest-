@@ -143,7 +143,7 @@ export const SellerPortal: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={handleToggleShopOpen}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm ${
                 shop?.isOpen
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
                   : 'bg-red-50 text-red-800 border border-red-200 hover:bg-red-100'
