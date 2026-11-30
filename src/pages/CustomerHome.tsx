@@ -9,7 +9,8 @@ import {
   Smartphone,
   ShieldCheck,
   Clock,
-  ArrowRight
+  ArrowRight,
+  Download
 } from 'lucide-react';
 import { Shop, Product, Category } from '../types';
 import { subscribeShops, subscribeProducts } from '../services/firestoreService';
@@ -228,17 +229,28 @@ export const CustomerHome: React.FC = () => {
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold">Shop Faster on NearNest Mobile</h3>
             <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
-              Experience seamless ordering, push notification status updates on your orders, and instant contact with local shopkeepers. Connects with the exact same account & database!
+              Get NearNest on your Android device. Download and install the APK to explore nearby shops and essentials.
             </p>
             <div className="pt-2 flex flex-wrap gap-3 justify-center md:justify-start">
-              <Link
-                to="/download-app"
+              <a
+                href="/NearNest.apk"
+                download="NearNest.apk"
                 className="px-6 py-3 bg-white text-nearnest-primary rounded-2xl font-extrabold text-xs hover:bg-emerald-50 shadow-lg hover:shadow-xl transition flex items-center gap-2"
               >
-                <span>Download Android APK</span>
+                <Download size={15} />
+                <span>Download Android App</span>
+              </a>
+              <Link
+                to="/download-app"
+                className="px-5 py-3 bg-white/10 text-white border border-white/20 rounded-2xl font-bold text-xs hover:bg-white/20 transition flex items-center gap-2"
+              >
+                <span>Install Guide</span>
                 <ArrowRight size={15} />
               </Link>
             </div>
+            <p className="text-[11px] text-emerald-200/90 pt-1">
+              Android installation may require permission to install apps from unknown sources.
+            </p>
           </div>
 
           <div className="shrink-0 flex items-center justify-center p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20">

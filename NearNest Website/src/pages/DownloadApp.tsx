@@ -30,24 +30,23 @@ export const DownloadApp: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-emerald-100 max-w-2xl mx-auto font-medium">
-            Install NearNest on your Android device for instant notifications on order status, GPS distance calculations, and instant shop chats.
+            Get NearNest on your Android device. Download and install the APK to explore nearby shops and essentials.
           </p>
 
           {/* Download APK Action Buttons */}
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://github.com/rajveer6204/NearNest-/releases"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/NearNest.apk"
+              download="NearNest.apk"
               className="px-8 py-4 bg-white text-nearnest-primary rounded-2xl font-extrabold text-sm hover:bg-emerald-50 shadow-2xl hover:scale-105 transition flex items-center gap-3 group"
             >
               <Download size={20} className="group-hover:translate-y-0.5 transition" />
-              <span>Get NearNest APK (GitHub Releases)</span>
+              <span>Download Android App</span>
             </a>
           </div>
 
           <p className="text-xs text-emerald-200/80">
-            Compatible with Android 8.0 (Oreo) and above • 100% Free & Ad-free
+            Android installation may require permission to install apps from unknown sources.
           </p>
         </div>
       </div>
